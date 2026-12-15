@@ -21,13 +21,13 @@ class AngleUniformsGroups{
 		state.uniformBlockBinding( uniformsGroup, webglProgram );
 	}
 
-	void update(uniformsGroup, AngleProgram? program ) {
+	void update(dynamic uniformsGroup, AngleProgram? program ) {
 		dynamic buffer = buffers[uniformsGroup.id];
 
 		if ( buffer == null ) {
 			prepareUniformsGroup( uniformsGroup );
 			buffer = createBuffer( uniformsGroup );
-			buffers[ uniformsGroup.id ] = buffer;
+			buffers[ uniformsGroup['id']] = buffer;
 			uniformsGroup.addEventListener( 'dispose', onUniformsGroupsDispose );
 		}
 

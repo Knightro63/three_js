@@ -136,7 +136,7 @@ class ImpellerRenderer extends Renderer{
   RenderPassManager? _renderPassManager;
 
   final GpuAnimation animation = GpuAnimation();
-  final GpuProperties properties = GpuProperties();
+  //final GpuProperties properties = GpuProperties();
   late final GpuClipping clipping = GpuClipping(properties);
   GpuRenderState? currentRenderState;
   final GpuRenderStates renderStates = GpuRenderStates();
@@ -166,7 +166,7 @@ class ImpellerRenderer extends Renderer{
     sampleCount: _sampleCount,
     format: gpu.gpuContext.defaultDepthStencilFormat,
     enableRenderTargetUsage: true,
-    coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
+    //coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
   );
 
   late gpu.Texture msaaColorTexture = gpu.gpuContext.createTexture(
@@ -179,7 +179,7 @@ class ImpellerRenderer extends Renderer{
     sampleCount: 1,
     enableRenderTargetUsage: true,
     enableShaderReadUsage: true,
-    coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
+    //coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
   );
 
   ui.Image? image;
@@ -247,6 +247,7 @@ class ImpellerRenderer extends Renderer{
 		xr.addEventListener( 'sessionend', onXRSessionEnd );
 
     capabilities = ImpellerCapabilities();
+    properties = GpuProperties();
   }
 
   void _setTextures(int width, int height){
@@ -255,7 +256,7 @@ class ImpellerRenderer extends Renderer{
       sampleCount: _sampleCount,
       format: gpu.gpuContext.defaultDepthStencilFormat,
       enableRenderTargetUsage: true,
-      coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
+      //coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
     );
 
     msaaColorTexture = gpu.gpuContext.createTexture(
@@ -267,7 +268,7 @@ class ImpellerRenderer extends Renderer{
       gpu.StorageMode.devicePrivate, width, height,
       enableRenderTargetUsage: true,
       enableShaderReadUsage: true,
-      coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
+      //coordinateSystem: gpu.TextureCoordinateSystem.renderToTexture
     );
   }
 
@@ -277,6 +278,9 @@ class ImpellerRenderer extends Renderer{
 
   void onXRSessionEnd(event) {
     animation.start();
+  }
+  void initTexture(Texture texture){
+    
   }
 
   @override
@@ -622,7 +626,6 @@ class ImpellerRenderer extends Renderer{
       projectObject(children[i], camera, groupOrder, sortObjects);
     }
   }
-
   void _renderMesh(
     RenderItem? item,
     Camera camera,
@@ -635,77 +638,83 @@ class ImpellerRenderer extends Renderer{
     final int maxMeshesPerFrame = 200;
     if (_drawIndexInFrame >= maxMeshesPerFrame) return;
 
-    final object = item.object!;
+    final object = item.object;
     final geometry = item.geometry;
-    if (geometry == null) return;
     final material = item.material;
-    if (material == null) return;
+    if (object == null || geometry == null || material == null) return;
 
-    //material.onBeforeRender?.call();
-
-    if (camera.matrixWorldInverse.storage[0] == 0.0 && camera.matrixWorldInverse.storage[5] == 0.0) {
+    if (camera.matrixWorldInverse.storage[0] == 0.0 &&
+        camera.matrixWorldInverse.storage[5] == 0.0) {
       camera.matrixWorldInverse.setFrom(camera.matrixWorld).invert();
     }
 
-    final ResolvedMaterialDescriptor? resolved = MaterialDescriptorRegistry.resolve(material, object);
-    if (resolved == null) return;
+    final ResolvedMaterialDescriptor? resolved =
+        MaterialDescriptorRegistry.resolve(material, object);
+    if (resolved == null || resolved.vertex == null || resolved.fragment == null) {
+      return;
+    }
+
     final renderState = resolved.renderState;
     final MaterialDescriptor mdescriptor = resolved.descriptor;
-    
-    final String pipelineHash = '${resolved.vertex.hashCode}_${resolved.fragment.hashCode}_${renderState.uuid}';
-    final bool pipelineNeedsRebuild = _cachedPipeline[pipelineHash] == null || 
-                                      resolved.renderState != _cachedPipeline[pipelineHash]?.descriptor.renderState;
+    final bool isInstanced = object is InstancedMesh;
 
-    if(resolved.vertex == null || resolved.fragment == null) return;
+    // Include isInstanced in case the pipeline vertex buffer stepMode differs
+    final String pipelineHash =
+        '${resolved.vertex.hashCode}_${resolved.fragment.hashCode}_${renderState.uuid}_$isInstanced';
+
+    final bool pipelineNeedsRebuild = _cachedPipeline[pipelineHash] == null ||
+        resolved.renderState != _cachedPipeline[pipelineHash]?.descriptor.renderState;
 
     if (pipelineNeedsRebuild) {
       _cachedPipeline[pipelineHash] = Pipeline(
-        gpu.gpuContext, 
+        gpu.gpuContext,
         RenderPipelineDescriptor(
           vertexShader: resolved.vertex!,
           fragmentShader: resolved.fragment!,
           renderState: renderState,
-        )
+        ),
       );
     }
 
+    // Only clear bindings if optional slots from previous draws could leak;
+    // otherwise bind() overwrites active pipeline/buffer slots directly.
     pass.clearBindings();
     _cachedPipeline[pipelineHash]!.bind(pass);
 
-    if (_cachedUniforms[object.uuid] == null) {
-      _cachedUniforms[object.uuid] = UniformData(object, camera);
-    }
-    
-    _cachedUniforms[object.uuid]?.update();
+    // Re-bind environment if clearBindings() wiped pass-level bindings
+    environmentBinding?.bind(pass);
 
-    final String geomHash = '${geometry.uuid}';
-    final bool geometryNeedsRebuild = _cachedGeometry[geomHash] == null;// || mdescriptor.bindings != _cachedGeometry[geomHash]?.descriptor.bindings; // Note: Fixed a likely bug here where you checked _cachedPipeline instead of _cachedGeometry
+    _cachedUniforms[object.uuid] ??= UniformData(object, camera);
+    _cachedUniforms[object.uuid]!.update();
 
-    if (geometryNeedsRebuild) {
+    // Key by object.uuid + geometry.uuid so InstancedMeshes sharing geometry
+    // don't overwrite each other's instanceCount or instance buffers
+    final String geomHash = '${object.uuid}_${geometry.uuid}';
+    if (_cachedGeometry[geomHash] == null) {
       _cachedGeometry[geomHash] = GeometryBindings(
-        gpu.gpuContext, 
-        object, 
+        gpu.gpuContext,
+        object,
         geometry,
-        mdescriptor
+        mdescriptor,
       );
-      print('geometry update');
     }
 
-    bool bound = _cachedGeometry[geomHash]!.bind(pass);
+    final geoAttri = _cachedGeometry[geomHash]!.bind(pass);
 
-    if(bound){
+    if (geoAttri.bound) {
       final String materialHash = '${material.uuid}';
-      final bool materialNeedsRebuild = _cachedMaterial[materialHash] == null || 
-        mdescriptor != _cachedMaterial[materialHash]?.descriptor; // Note: Fixed a likely bug here where you checked _cachedPipeline instead of _cachedGeometry
+      final bool materialNeedsRebuild = _cachedMaterial[materialHash] == null ||
+          //material.needsUpdate != null||
+          mdescriptor != _cachedMaterial[materialHash]?.descriptor;
 
       if (materialNeedsRebuild) {
         _cachedMaterial[materialHash] = MaterialBindings(
-          gpu.gpuContext, 
-          object, 
+          gpu.gpuContext,
+          object,
           material,
-          mdescriptor
+          mdescriptor,
         );
-        print('material update');
+        material.needsUpdate = false;
       }
 
       _cachedMaterial[materialHash]!.bind(
@@ -715,8 +724,15 @@ class ImpellerRenderer extends Renderer{
         sceneData,
         _cachedUniforms[object.uuid]!.data,
       );
-      
-      pass.draw();
+
+      final int instanceCount = geoAttri.instanceCount > 0 ? geoAttri.instanceCount : 1;
+
+      if (geoAttri.indexCount > 0) {
+        pass.drawIndexed(geoAttri.indexCount, instanceCount: instanceCount);
+      } else if (geoAttri.vertexCount > 0) {
+        pass.draw(geoAttri.vertexCount, instanceCount: instanceCount);
+      }
+
       _drawCallCount++;
     }
 

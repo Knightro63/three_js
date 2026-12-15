@@ -1,7 +1,7 @@
 import 'package:flutter_gpu/gpu.dart' as gpu;
 
 Map<String,gpu.ShaderLibrary?> _shaderLibrary = {};
-gpu.ShaderLibrary shaderLibrary(String bundle,{String? package}) {
+Future<gpu.ShaderLibrary> shaderLibrary(String bundle,{String? package}) async {
   String path = 'build/shaderbundles/$bundle.shaderbundle';
   if(package != null){
     path = 'packages/$package/build/shaderbundles/$bundle.shaderbundle';
@@ -9,7 +9,7 @@ gpu.ShaderLibrary shaderLibrary(String bundle,{String? package}) {
   if (_shaderLibrary[bundle] != null) {
     return _shaderLibrary[bundle]!;
   }
-  _shaderLibrary[bundle] = gpu.ShaderLibrary.fromAsset(path);
+  _shaderLibrary[bundle] = await gpu.ShaderLibrary.fromAsset(path);
   if (_shaderLibrary[bundle] != null) {
     return _shaderLibrary[bundle]!;
   }

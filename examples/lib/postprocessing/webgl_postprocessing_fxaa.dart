@@ -98,25 +98,25 @@ class _State extends State<WebglPostprocessingFXAA> {
       threeJs.scene.add( mesh );
     }
 
-    // controls = three.OrbitControls(threeJs.camera, threeJs.globalKey );
-    // controls.autoRotate = true;
+    controls = three.OrbitControls(threeJs.camera, threeJs.globalKey );
+    controls.autoRotate = true;
 
-    // final renderPass = RenderPass( threeJs.scene, threeJs.camera );
-    // renderPass.clearAlpha = 0;
+    final renderPass = RenderPass( threeJs.scene, threeJs.camera );
+    renderPass.clearAlpha = 0;
 
-    // composer1 = EffectComposer( threeJs.renderer!,null, threeJs.texture! );
-    // composer1.addPass( renderPass );
-    // //composer1.addPass( outputPass );
+    composer1 = EffectComposer( threeJs.renderer!,null, threeJs.texture! );
+    composer1.addPass( renderPass );
+    //composer1.addPass( outputPass );
 
-    // composer2 = EffectComposer( threeJs.renderer!,null, threeJs.texture! );
-    // composer2.addPass( renderPass );
-    // //composer2.addPass( outputPass );
+    composer2 = EffectComposer( threeJs.renderer!,null, threeJs.texture! );
+    composer2.addPass( renderPass );
+    //composer2.addPass( outputPass );
 
-    // // FXAA is engineered to be applied towards the end of engine post processing after conversion to low dynamic range and conversion to the sRGB color space for display.
+    // FXAA is engineered to be applied towards the end of engine post processing after conversion to low dynamic range and conversion to the sRGB color space for display.
 
-    // composer2.addPass( fxaaPass );
+    composer2.addPass( fxaaPass );
 
-    // threeJs.customRenderer = renderer;
+    threeJs.customRenderer = renderer;
   }
 
   Future<void> renderer(three.Scene scene, three.Camera camera, dynamic texture,[dt]) async{

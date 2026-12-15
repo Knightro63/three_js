@@ -67,7 +67,7 @@ class _State extends State<WebglShader> {
 
     final material = three.ShaderMaterial.fromMap( {
       'name': 'WebglShader',
-      'uniformsGroups': [three.Attribute.position, three.Attribute.uv],
+      'attributeGroups': [three.Attribute.position, three.Attribute.uv],
       'uniforms': uniforms,
       'vertexShader': '''
         varying vec2 vUv;

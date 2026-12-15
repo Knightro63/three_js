@@ -101,13 +101,13 @@ class GeometryBindings{
     void bind(int i,bool isInstance){
       pass.bindVertexBuffer( 
         material.userData['${uuidVert}_bufferView'], 
-        hardwareBuffers.vertexCount
+        //hardwareBuffers.vertexCount
       );
       if(hardwareBuffers.indexCount != 0){
         pass.bindIndexBuffer( 
           material.userData['${uuidIndex}_bufferView'],
           hardwareBuffers.indexType, 
-          hardwareBuffers.indexCount
+          //hardwareBuffers.indexCount
         );
       }
     }
@@ -530,7 +530,7 @@ class GeometryBindings{
       height,
       sampleCount: 1,
       textureType: gpu.TextureType.textureCube, // Informs Impeller this has 6 face slices
-      coordinateSystem: gpu.TextureCoordinateSystem.uploadFromHost, // Matches WebGL rules natively
+      //coordinateSystem: gpu.TextureCoordinateSystem.uploadFromHost, // Matches WebGL rules natively
       format: primaryElement.data is Uint8List
           ? gpu.PixelFormat.r8g8b8a8UNormInt
           : primaryElement.data is Float32List

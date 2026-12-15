@@ -17,8 +17,7 @@ dependencies:
   css:
     git:
       url: https://github.com/Knightro63/css.git
-  three_js: 
-    path: ../packages/three_js
+  three_js: ^0.3.0
   three_js_helpers: ^0.3.0
   three_js_transform_controls: ^0.3.0
   three_js_svg: ^0.3.0
@@ -44,7 +43,7 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^3.0.0
+  flutter_lints: ^6.0.0
 
 dependency_overrides:
   permission_handler_apple:
@@ -52,6 +51,8 @@ dependency_overrides:
       url: https://github.com/alex-melnyk/flutter-permission-handler.git 
       path: permission_handler_apple
   file_picker: ^10.1.9
+  three_js: 
+    path: ../packages/three_js
   flutter_angle: 
     path: ../../flutter_angle/flutter_angle
   three_js_advanced_exporters: 
@@ -76,13 +77,17 @@ dependency_overrides:
     path: ../packages/three_js_angle_renderer
   three_js_core: 
     path: ../packages/three_js_core
+  three_js_video_texture:
+    path: ../packages/three_js_video_texture
+  three_js_audio_latency: 
+    path: ../packages/three_js_audio_latency
 
 flutter:
   config:
     enable-swift-package-manager: true
   uses-material-design: true
   assets:
-    - build/shaderbundles/Examples.shaderbundle
+    # - build/shaderbundles/Examples.shaderbundle
     - assets/pingfang.ttf
     - assets/helvetiker_bold.typeface.json
     - assets/screenshots/

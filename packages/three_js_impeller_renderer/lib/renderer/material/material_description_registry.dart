@@ -159,6 +159,9 @@ class MaterialRenderState {
   }
 }
 
+// 1. Store the resolved library synchronously
+gpux.ShaderLibrary? _cachedLibrary;
+
 /// Represents a fully resolved material descriptor ready for pipeline compilation.
 class ResolvedMaterialDescriptor {
   const ResolvedMaterialDescriptor({
@@ -174,8 +177,14 @@ class ResolvedMaterialDescriptor {
   String get bundle => descriptor.bundle;
   String? get package => descriptor.package;
 
-  gpux.Shader? get vertex => shaderLibrary(bundle, package: package)[vertexName];
-  gpux.Shader? get fragment => shaderLibrary(bundle, package: package)[fragmentName];
+  // 2. Call this once during app/scene initialization
+  Future<void> initShaders() async {
+    _cachedLibrary = await shaderLibrary(bundle, package: package);
+  }
+
+  // 3. Keep your getters synchronous
+  gpux.Shader? get vertex => _cachedLibrary?[vertexName];
+  gpux.Shader? get fragment => _cachedLibrary?[fragmentName];
 
   /// Shorthand immutable copier mimicking Kotlin's data class copy modifier.
   ResolvedMaterialDescriptor copyWith({

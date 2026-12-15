@@ -4,6 +4,20 @@ import 'package:three_js_core/three_js_core.dart';
 import 'package:three_js_impeller_renderer/renderer/material/material_description_registry.dart';
 import 'package:three_js_math/three_js_math.dart'; // Adjust based on your exact gpu library paths
 
+class GeometryAttributes{
+  int vertexCount;
+  int indexCount;
+  int instanceCount = 1;
+  bool bound;
+
+  GeometryAttributes({
+    required this.vertexCount,
+    required this.indexCount,
+    this.instanceCount = 1,
+    this.bound = false,
+  });
+}
+
 class GeometryBindings{
   final gpu.GpuContext context;
   final Object3D object;
@@ -17,84 +31,82 @@ class GeometryBindings{
     this.descriptor,
   );
 
-  bool bind(gpu.RenderPass pass){
+  GeometryAttributes bind(gpu.RenderPass pass) {
     final bool isInstanced = object is InstancedMesh;
     final int instanceCount = isInstanced ? (object.count ?? 1) : 1;
 
     final GpuGeometryBuffers? hardwareBuffers = _createHardwareBuffers(instanceCount);
-    if (hardwareBuffers == null) return false;
+    if (hardwareBuffers == null) {
+      return GeometryAttributes(vertexCount: 0, indexCount: 0);
+    }
 
-    bool needsUpdate = hardwareBuffers.needsUpdate;
-    String uuidVert = '${geometry.uuid}_vert';
-    String uuidIndex = '${geometry.uuid}_index';
+    final bool needsUpdate = hardwareBuffers.needsUpdate;
+    final String uuidVert = '${geometry.uuid}_vert';
+    final String uuidIndex = '${geometry.uuid}_index';
 
-    if(geometry.userData[uuidVert] == null || needsUpdate) {
-      // 1. Calculate the real size in bytes from your typed data array
-      // (Assuming hardwareBuffers.vertexBuffer is a TypedData like Float32List or ByteData)
+    // 1. Vertex Buffer
+    if (geometry.userData[uuidVert] == null || needsUpdate) {
       final int vertexBytesLength = hardwareBuffers.vertexBuffer.lengthInBytes;
 
-      if(geometry.userData[uuidVert] == null){ 
-        // Pass the BYTE length here, NOT the vertex count!
+      // Recreate the DeviceBuffer if it doesn't exist OR if its byte size grew
+      if (geometry.userData[uuidVert] == null || 
+          geometry.userData[uuidVert].sizeInBytes < vertexBytesLength) {
         geometry.userData[uuidVert] = context.createDeviceBuffer(
-          gpu.StorageMode.hostVisible, 
-          vertexBytesLength
-        ); 
+          gpu.StorageMode.hostVisible,
+          vertexBytesLength,
+        );
       }
-      
-      // 2. Safely populate your permanent VRAM buffer 
-      geometry.userData[uuidVert].overwrite(hardwareBuffers.vertexBuffer); 
-      
-      // 3. Create the view using byte parameters
+
+      geometry.userData[uuidVert].overwrite(hardwareBuffers.vertexBuffer);
+
       geometry.userData['${uuidVert}_bufferView'] = gpu.BufferView(
-        geometry.userData[uuidVert], 
-        offsetInBytes: 0, 
-        lengthInBytes: vertexBytesLength // Must match the byte size!
-      ); 
+        geometry.userData[uuidVert],
+        offsetInBytes: 0,
+        lengthInBytes: vertexBytesLength,
+      );
     }
 
-    // 4. Do the exact same thing for your Index Buffer
-    if(hardwareBuffers.indexCount != 0 && (geometry.userData[uuidIndex] == null || needsUpdate)) {
+    // 2. Index Buffer
+    if (hardwareBuffers.indexCount != 0 &&
+        (geometry.userData[uuidIndex] == null || needsUpdate)) {
       final int indexBytesLength = hardwareBuffers.indexBuffer.lengthInBytes;
 
-      if(geometry.userData[uuidIndex] == null) {
+      if (geometry.userData[uuidIndex] == null || 
+          geometry.userData[uuidIndex].sizeInBytes < indexBytesLength) {
         geometry.userData[uuidIndex] = context.createDeviceBuffer(
-          gpu.StorageMode.hostVisible, 
-          indexBytesLength
+          gpu.StorageMode.hostVisible,
+          indexBytesLength,
         );
       }
-      
+
       geometry.userData[uuidIndex].overwrite(hardwareBuffers.indexBuffer);
+
       geometry.userData['${uuidIndex}_bufferView'] = gpu.BufferView(
-        geometry.userData[uuidIndex], 
-        offsetInBytes: 0, 
-        lengthInBytes: indexBytesLength
+        geometry.userData[uuidIndex],
+        offsetInBytes: 0,
+        lengthInBytes: indexBytesLength,
       );
     }
 
-    void bind(int i,bool isInstance){
-      pass.bindVertexBuffer( 
-        geometry.userData['${uuidVert}_bufferView'], 
-        hardwareBuffers.vertexCount
+    // 3. Bind buffers ONCE (using updated flutter_gpu signatures)
+    pass.bindVertexBuffer(
+      geometry.userData['${uuidVert}_bufferView'],
+      slot: 0,
+    );
+
+    if (hardwareBuffers.indexCount != 0) {
+      pass.bindIndexBuffer(
+        geometry.userData['${uuidIndex}_bufferView'],
+        hardwareBuffers.indexType,
       );
-      if(hardwareBuffers.indexCount != 0){
-        pass.bindIndexBuffer( 
-          geometry.userData['${uuidIndex}_bufferView'],
-          hardwareBuffers.indexType, 
-          hardwareBuffers.indexCount
-        );
-      }
     }
 
-    if(instanceCount > 0){
-      for(int i = 0; i < instanceCount; i++){
-        bind(i,true);
-      }
-    }
-    else{
-      bind(0,false);
-    }
-
-    return true;
+    return GeometryAttributes(
+      vertexCount: hardwareBuffers.vertexCount,
+      indexCount: hardwareBuffers.indexCount,
+      instanceCount: hardwareBuffers.instanceCount,
+      bound: true,
+    );
   }
 
   // GpuGeometryBuffers? _createAttributeBuffers(int instanceCount) {

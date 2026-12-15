@@ -1,6 +1,6 @@
 import 'package:three_js_core/three_js_core.dart';
 
-class GpuProperties {
+class GpuProperties extends Properties{
   final properties = WeakMap<dynamic, Map<String, dynamic>?>();
 
   bool has( object ) {

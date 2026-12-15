@@ -653,7 +653,7 @@ class Material with EventDispatcher {
       clearcoatMap = newValue;
     }
     else {
-      console.error("Material.setValues key: $key newValue: $newValue is not support");
+      console.warning("Material.setValues key: $key newValue: $newValue is not support");
     }
   }
 
@@ -1214,7 +1214,7 @@ class Material with EventDispatcher {
     }else if (key == 'emissiveIntensity') {
       return emissiveIntensity;
     }
-    console.error("Material.setValues key: $key is not support");
+    console.warning("Material.setValues key: $key is not support");
     return null;
   }
   dynamic operator [] (key) => getProperty(key);

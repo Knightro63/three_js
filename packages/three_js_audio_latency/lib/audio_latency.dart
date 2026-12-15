@@ -54,7 +54,7 @@ class AudioLatency extends Audio{
     _loader.unknown(path);
     _audioSource = await _loader.unknown(path);
 
-    source = _audioSource == null?null: await SoLoud.instance.play(
+    source = _audioSource == null?null: SoLoud.instance.play(
       _audioSource!,
       volume: _volume,
       loopingStartAt: Duration(milliseconds: loopStart),
@@ -95,7 +95,7 @@ class AudioLatency extends Audio{
   Future<void> replay() async{
     if(source != null){
       //SoLoud.instance.seek(source!,Duration.zero);
-      await SoLoud.instance.play(
+      SoLoud.instance.play(
         _audioSource!,
         volume: _volume,
         looping: loop,
@@ -120,7 +120,7 @@ class AudioLatency extends Audio{
   /// Resumes the currently played (but resumed) background music.
   @override
   Future<void> resume() async {
-    await SoLoud.instance.play(
+    SoLoud.instance.play(
       _audioSource!,
       volume: _volume,
       looping: loop,

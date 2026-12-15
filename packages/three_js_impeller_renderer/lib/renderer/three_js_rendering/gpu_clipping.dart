@@ -4,7 +4,7 @@ import 'package:three_js_math/three_js_math.dart';
 
 class GpuClipping {
   bool _didDispose = false;
-  GpuProperties properties;
+  Properties properties;
 
   Matrix3 viewNormalMatrix = Matrix3.identity();
   Plane plane = Plane();

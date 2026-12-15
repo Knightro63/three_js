@@ -4,7 +4,7 @@ version: 0.1.0
 homepage: https://github.com/Knightro63/three_js/tree/main/packages/three_js_video_texture
 
 environment:
-  sdk: ^3.8.1
+  sdk: ^3.13.0
   flutter: ">=1.17.0"
 
 dependencies:
@@ -12,12 +12,12 @@ dependencies:
     sdk: flutter
   three_js_core: ^0.3.0
   three_js_math: ^0.3.0
-  media_kit: ^1.2.0
-  media_kit_video: ^1.2.5
-  media_kit_libs_video: ^1.0.5
-  web: ^1.1.1
+  media_kit: ^1.2.6
+  media_kit_video: ^2.0.1
+  media_kit_libs_video: ^1.0.7
+  web: ^1.1.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0

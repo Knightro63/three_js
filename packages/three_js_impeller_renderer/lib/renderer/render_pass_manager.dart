@@ -133,7 +133,7 @@ class RenderPassManager {
 
     try {
       final gpuBuffer = buffer.view;
-      _renderpass!.bindVertexBuffer(gpuBuffer, vertexCount);// .setVertexBuffer(slot, gpuBuffer);
+      _renderpass!.bindVertexBuffer(gpuBuffer);//, vertexCount);// .setVertexBuffer(slot, gpuBuffer);
     } on InvalidBufferException {
       rethrow;
     } catch (e) {
@@ -158,7 +158,7 @@ class RenderPassManager {
 
     try {
       final gpuBuffer = buffer.view;
-      _renderpass!.bindIndexBuffer(gpuBuffer, buffer.format, buffer.length);
+      _renderpass!.bindIndexBuffer(gpuBuffer, buffer.format);//, buffer.length);
     } on InvalidBufferException {
       rethrow;
     } catch (e) {
@@ -188,7 +188,7 @@ class RenderPassManager {
   }
 
   /// Draw indexed geometric primitives.
-  void draw() {
+  void draw(int vertexCount, {int instanceCount = 1}) {
     if (!_renderPassActive) {
       throw StateError("No active render pass. Call beginRenderPass() first.");
     }
@@ -197,7 +197,7 @@ class RenderPassManager {
     }
 
     try {
-      _renderpass!.draw();
+      _renderpass!.draw(vertexCount, instanceCount: instanceCount);
     } catch (e) {
       throw StateError("Failed to draw indexed: ${e.toString()}");
     }

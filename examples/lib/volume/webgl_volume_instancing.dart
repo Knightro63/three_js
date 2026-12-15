@@ -28,6 +28,9 @@ class _State extends State<WebglVolumeInstancing> {
     threeJs = three.ThreeJS(
       onSetupComplete: (){setState(() {});},
       setup: setup,
+      settings: three.Settings(
+        screenResolution: 0.9
+      )
     );
     super.initState();
   }
@@ -59,7 +62,6 @@ class _State extends State<WebglVolumeInstancing> {
 
     threeJs.camera = three.PerspectiveCamera( 60, threeJs.width/threeJs.height, 0.1, 1000 );
     threeJs.camera.position.setValues( 0, 0, 4 );
-
     controls = three.OrbitControls( threeJs.camera, threeJs.globalKey );
     controls.autoRotate = true;
     controls.autoRotateSpeed = - 1.0;
@@ -186,14 +188,9 @@ class _State extends State<WebglVolumeInstancing> {
         final geometry = three.BoxGeometry( 1, 1, 1 );
         final material = three.RawShaderMaterial.fromMap( {
           'glslVersion': three.GLSL3,
-          'name': 'WebglVolumeInstancing',
           'uniforms': {
-            'map': { 
-              'value': three.VOXData3DTexture( chunk ) 
-            },
-            'cameraPos': {
-              'value': three.Vector3() 
-            }
+            'map': { 'value': three.VOXData3DTexture( chunk ) },
+            'cameraPos': { 'value': three.Vector3() }
           },
           'vertexShader':vertexShader,
           'fragmentShader':fragmentShader,

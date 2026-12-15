@@ -120,10 +120,10 @@ class _MyAppState extends State<WebglSkinningSimple> {
     final mixer = three.AnimationMixer(object);
 
     final clip = result.animations![0];
-    if (clip != null) {
+    //if (clip != null) {
       final action = mixer.clipAction(clip);
       action?.play();
-    }
+    //}
 
     threeJs.scene.add(object);
 

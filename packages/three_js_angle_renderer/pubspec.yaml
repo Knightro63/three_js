@@ -13,8 +13,8 @@ dependencies:
   logger: ^2.5.0
   web: ^1.1.1
   three_js_core: ^0.3.0
-  three_js_math: ^0.3.1
-  flutter_angle: ^0.4.1
+  three_js_math: ^0.3.0
+  flutter_angle: ^0.4.2
 
 dev_dependencies:
   flutter_test:
@@ -24,3 +24,5 @@ dev_dependencies:
 dependency_overrides:
   three_js_core: #^0.3.0
     path: ../three_js_core
+  three_js_math: #^0.3.0
+    path: ../three_js_math

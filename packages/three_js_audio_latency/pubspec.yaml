@@ -10,7 +10,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_soloud: ^3.2.1
+  flutter_soloud: ^5.5.2
   three_js_core: ^0.3.0
   three_js_math: ^0.3.0
   three_js_core_loaders: ^0.3.0

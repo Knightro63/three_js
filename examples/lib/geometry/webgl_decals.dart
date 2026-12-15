@@ -215,7 +215,7 @@ class _State extends State<WebglDecals> {
   Future<void> loadLeePerrySmith() async{
     final map = await textureLoader.fromAsset( 'assets/models/gltf/LeePerrySmith/Map-COL.jpg');
     map?.colorSpace = three.SRGBColorSpace;
-    final specularMap = await textureLoader.fromAsset( 'assets/models/gltf/LeePerrySmith/Map-SPEC.jpg' );
+    //final specularMap = await textureLoader.fromAsset( 'assets/models/gltf/LeePerrySmith/Map-SPEC.jpg' );
     final normalMap = await textureLoader.fromAsset( 'assets/models/gltf/LeePerrySmith/Infinite-Level_02_Tangent_SmoothUV.jpg' );
 
     final loader = three.GLTFLoader();

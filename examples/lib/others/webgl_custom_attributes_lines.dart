@@ -113,7 +113,7 @@ class _State extends State<WebglCustomAttributesLines> {
 
     final shaderMaterial = three.ShaderMaterial.fromMap( {
       'name': 'WebglCustomAttributesLines',
-      'uniformsGroups': [three.Attribute.position],
+      'attributeGroups': [three.Attribute.position],
       'uniforms': uniforms,
       'vertexShader': vertexShader,
       'fragmentShader': fragmentShader,

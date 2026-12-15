@@ -408,7 +408,7 @@ class MaterialBindings{
       height,
       sampleCount: 1,
       textureType: gpux.TextureType.textureCube, // Informs Impeller this has 6 face slices
-      coordinateSystem: gpux.TextureCoordinateSystem.uploadFromHost, // Matches WebGL rules natively
+      //coordinateSystem: gpux.TextureCoordinateSystem.uploadFromHost, // Matches WebGL rules natively
       format: primaryElement.data is Uint8List
           ? gpux.PixelFormat.r8g8b8a8UNormInt
           : primaryElement.data is Float32List
