@@ -1,3 +1,9 @@
+## 0.3.1
+
+* Added instanced mesh
+* Updated materials to throw warning and not error
+* Add typed_array_helper.dart to handle array type
+
 ## 0.3.0
 
 * Removed NativeArray
