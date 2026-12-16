@@ -1,6 +1,6 @@
-## 0.1.0
+## 0.1.1
 
-* Updated to newest version of three_js packages.
+* Updata pub packages.
 
 ## 0.1.0
 
