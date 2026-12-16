@@ -18,21 +18,21 @@ dependencies:
     git:
       url: https://github.com/Knightro63/css.git
   three_js: ^0.3.0
-  three_js_helpers: ^0.3.0
-  three_js_transform_controls: ^0.3.0
+  three_js_helpers: ^0.3.1
+  three_js_transform_controls: ^0.3.1
   three_js_svg: ^0.3.0
   three_js_objects: ^0.3.0
-  three_js_tjs_loader: ^0.3.0
+  three_js_tjs_loader: ^0.3.1
   three_js_postprocessing: ^0.3.0
-  three_js_modifers: ^0.3.0
+  three_js_modifers: ^0.3.1
   three_js_terrain: ^0.3.0
   three_js_exporters: ^0.3.0
-  three_js_line: ^0.3.0
+  three_js_line: ^0.3.1
   three_js_bvh_csg: ^0.3.0
-  three_js_video_texture: ^0.1.0
+  three_js_video_texture: ^0.1.1
   three_js_audio: ^0.3.0
-  three_js_audio_latency: ^0.1.0
-  three_js_advanced_exporters: ^0.1.0
+  three_js_audio_latency: ^0.1.1
+  three_js_advanced_exporters: ^0.1.1
 
   permission_handler: ^11.3.1
   camera: ^0.10.6
