@@ -3,7 +3,7 @@ part of three_webgl;
 class WebGLMaterials {
   bool _didDispose = false;
   WebGLRenderer renderer;
-  WebGLProperties properties;
+  Properties properties;
 
   WebGLMaterials(this.renderer, this.properties);
 

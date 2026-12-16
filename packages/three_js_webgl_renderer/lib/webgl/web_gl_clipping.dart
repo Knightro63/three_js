@@ -2,7 +2,7 @@ part of three_webgl;
 
 class WebGLClipping {
   bool _didDispose = false;
-  WebGLProperties properties;
+  Properties properties;
 
   Matrix3 viewNormalMatrix = Matrix3.identity();
   Plane plane = Plane();

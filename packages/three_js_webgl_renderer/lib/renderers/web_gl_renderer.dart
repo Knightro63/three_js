@@ -179,8 +179,8 @@ class WebGLRenderer extends Renderer{
   final animation = WebGLAnimation();
   late WebGLExtensions extensions;
   late Capabilities capabilities;
-  late WebGLInfo info;
-  late WebGLProperties properties;
+  // late WebGLInfo info;
+  // late WebGLProperties properties;
   late WebGLTextures textures;
   late WebGLCubeMaps cubemaps;
   late WebGLCubeUVMaps cubeuvmaps;

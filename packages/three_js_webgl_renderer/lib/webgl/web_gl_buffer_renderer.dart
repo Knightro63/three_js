@@ -32,7 +32,7 @@ class WebGLBufferRenderer extends BaseWebGLBufferRenderer {
   bool isWebGL2 = true;
   dynamic mode;
   WebGLExtensions extensions;
-  WebGLInfo info;
+  Info info;
 
   WebGLBufferRenderer(this.gl, this.extensions, this.info);
 

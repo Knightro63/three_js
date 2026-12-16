@@ -6,10 +6,10 @@ class WebGLTextures {
   RenderingContext get _gl => gl;
   WebGLExtensions extensions;
   WebGLState state;
-  WebGLProperties properties;
+  Properties properties;
   WebGLCapabilities capabilities;
   WebGLUtils utils;
-  WebGLInfo info;
+  Info info;
   bool isWebGL2 = true;
 
   late int maxTextures;

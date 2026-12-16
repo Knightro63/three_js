@@ -1,6 +1,6 @@
 part of three_webgl;
 
-class WebGLProperties {
+class WebGLProperties extends Properties{
   final properties = WeakMap<dynamic, Map<String, dynamic>?>();
 
   bool has( object ) {

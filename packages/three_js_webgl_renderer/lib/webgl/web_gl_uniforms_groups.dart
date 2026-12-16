@@ -3,7 +3,7 @@ part of three_webgl;
 class WebGLUniformsGroups{
   WebGLState state;
   WebGLCapabilities capabilities;
-  WebGLInfo info;
+  Info info;
   
 	Map buffers = {};
 	Map updateList = {};

@@ -4,7 +4,7 @@ class WebGLGeometries {
   bool _didDispose = false;
   RenderingContext gl;
   WebGLAttributes attributes;
-  WebGLInfo info;
+  Info info;
   WebGLBindingStates bindingStates;
 
   Map<int, bool> geometries = {};

@@ -7,7 +7,7 @@ class WebGLIndexedBufferRenderer extends BaseWebGLBufferRenderer {
   late int bytesPerElement;
   RenderingContext gl;
   WebGLExtensions extensions;
-  WebGLInfo info;
+  Info info;
 
   WebGLIndexedBufferRenderer(this.gl, this.extensions, this.info);
 

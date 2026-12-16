@@ -244,7 +244,7 @@ class WebGLState extends State{
     }
   }
 
-  bool useProgram(Program? program) {
+  bool useProgram(dynamic program) {
     if (currentProgram != program) {
       gl.useProgram(program);
       currentProgram = program;
@@ -481,7 +481,7 @@ class WebGLState extends State{
     }
   }
 
-  void bindTexture(int webglType, WebGLTexture? webglTexture, [int? webglSlot]) {
+  void bindTexture(int webglType, dynamic webglTexture, [int? webglSlot]) {
 		if ( webglSlot == null ) {
 			if ( currentTextureSlot == null ) {
 				webglSlot = WebGL.TEXTURE0 + maxTextures - 1;

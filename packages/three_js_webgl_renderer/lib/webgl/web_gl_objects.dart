@@ -3,7 +3,7 @@ part of three_webgl;
 class WebGLObjects {
   bool _didDispose = false;
   final updateMap = WeakMap();
-  WebGLInfo info;
+  Info info;
   RenderingContext gl;
   WebGLGeometries geometries;
   WebGLAttributes attributes;
