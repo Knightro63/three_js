@@ -506,13 +506,13 @@ class USDComposer {
     // Map signature assumptions from prior layout index definitions:
     // Map<String, List<Map<String, String>>> childrenByPath;
     
-    final List<Map<String, String>> childEntries = [];
+    final List<Map<String, dynamic>> childEntries = [];
     final Set<String> seenPaths = {};
 
     // Get direct children using the index lookup window
-    final List<Map<String, String>>? directChildren = childrenByPath[parentPath];
+    final List<dynamic>? directChildren = childrenByPath[parentPath];
     if (directChildren != null) {
-      for (final Map<String, String> child in directChildren) {
+      for (final child in directChildren) {
         final String? path = child['path'];
         if (path != null && !seenPaths.contains(path)) {
           seenPaths.add(path);
@@ -537,7 +537,7 @@ class USDComposer {
     }
 
     // Process each child spatial node entry sequentially
-    for (final Map<String, String> entry in childEntries) {
+    for (final Map<String, dynamic> entry in childEntries) {
       final String name = entry['name'] ?? '';
       final String path = entry['path'] ?? '';
 
@@ -995,7 +995,7 @@ class USDComposer {
   void _collectAttributesFromPath(String path, Map<String, dynamic> attrs) {
     // Use the attribute index for O(1) lookup instead of O(n) iteration
     // Map schema matching our prior indexes: Map<String, Map<String, dynamic>> attributesByPrimPath
-    final Map<String, dynamic>? attrMap = attributesByPrimPath[path];
+    final Map? attrMap = attributesByPrimPath[path];
     if (attrMap == null) return;
 
     for (final String attrName in attrMap.keys) {
@@ -2593,7 +2593,7 @@ class USDComposer {
     final dynamic materialSpec = specsByPath[materialPath];
     if (materialSpec == null) return;
 
-    final List<String>? shaderPaths = shadersByMaterialPath[materialPath];
+    final List? shaderPaths = shadersByMaterialPath[materialPath];
     if (shaderPaths == null) return;
 
     for (final String path in shaderPaths) {
@@ -3383,7 +3383,7 @@ class USDComposer {
     if (data == null) return null;
 
     // Instantiate standard loaders provided out-of-the-box by three_js_core
-    final TextureLoader loader = TextureLoader(manager: manager);
+    final TextureLoader loader = TextureLoader(manager: manager, flipY: true);
     
     // Initialize a placeholder texture to pass back synchronously to material assignments
     final Texture texture = Texture();
@@ -3394,7 +3394,6 @@ class USDComposer {
         dynamic source;
 
         if (data is String) {
-          // Direct string URL path tracking
           source = data;
         } else if (data is Uint8List) {
           source = data;
@@ -3415,10 +3414,10 @@ class USDComposer {
         if(loadedTexture != null) texture.source = loadedTexture.source;
 
         // Handle wrapping attribute overrides safely
-        if (textureAttrs != null) {
-          texture.wrapS = _getWrapMode(textureAttrs['inputs:wrapS']?.toString());
-          texture.wrapT = _getWrapMode(textureAttrs['inputs:wrapT']?.toString());
-        }
+        //if (textureAttrs != null) {
+          texture.wrapS = _getWrapMode(textureAttrs?['inputs:wrapS']?.toString());
+          texture.wrapT = _getWrapMode(textureAttrs?['inputs:wrapT']?.toString());
+        //}
 
         // Apply low-level scalar texture translations
         _applyTextureTransforms(texture, transformAttrs);
@@ -3624,8 +3623,11 @@ class USDComposer {
           if (arr is Uint16List || arr is List<int>) {
             for (int i = 0; i < arr.length; i++) {
               final int localIdx = arr[i];
-              if (localIdx >= 0){
-                arr[i] = List<double>.from(geomBindTransformRaw.map((v) => (v as num).toDouble()));
+              // if (localIdx >= 0){
+              //   arr[i] = List<double>.from(geomBindTransformRaw.map((v) => (v as num).toDouble()));
+              // }
+              if (localIdx >= 0 && localIdx < localToGlobal.length) {
+                arr[i] = localToGlobal[localIdx];
               }
             }
           }
@@ -3638,17 +3640,15 @@ class USDComposer {
 
       final bindMatrix = Matrix4();
 
-    if ( geomBindTransformRaw && geomBindTransformRaw.length == 16 ) {
-      final m = geomBindTransformRaw;
-      bindMatrix.setValues(
-        m[ 0 ], m[ 4 ], m[ 8 ], m[ 12 ],
-        m[ 1 ], m[ 5 ], m[ 9 ], m[ 13 ],
-        m[ 2 ], m[ 6 ], m[ 10 ], m[ 14 ],
-        m[ 3 ], m[ 7 ], m[ 11 ], m[ 15 ]
-      );
-    }
-
-
+      if ( geomBindTransformRaw && geomBindTransformRaw.length == 16 ) {
+        final List<double> m = geomBindTransformRaw.map((v) => (v as num).toDouble()).toList();
+        bindMatrix.setValues(
+          m[0], m[4], m[8], m[12],
+          m[1], m[5], m[9], m[13],
+          m[2], m[6], m[10], m[14],
+          m[3], m[7], m[11], m[15],
+        );
+      }
       mesh.bind(skeleton, bindMatrix);
     }
   }

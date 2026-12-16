@@ -1,17 +1,10 @@
-import 'dart:convert'; // Required at the top of your file for jsonDecode
+import 'dart:convert';
+
+import 'package:three_js_advanced_loaders/usd/usd_composer.dart'; // Required at the top of your file for jsonDecode
 
 final RegExp defMatchRegex = RegExp(r'^def\s+(?:(\w+)\s+)?"?([^"]+)"?$');
 final RegExp variantStringRegex = RegExp(r'^string\s+(\w+)$');
 final RegExp attrMatchRegex = RegExp(r'^(?:uniform\s+)?(\w+(?:\[\])?)\s+(.+)$');
-
-enum SpecType {
-  attribute(1),
-  prim(6),
-  relationship(8);
-
-  final int value;
-  const SpecType(this.value);
-}
 
 class USDAParser {
 
@@ -358,7 +351,7 @@ class USDAParser {
     }
 
     specsByPath['/'] = {
-      'specType': SpecType.prim.index,
+      'specType': SpecType.prim.value,
       'fields': rootFields,
     };
 
@@ -389,7 +382,7 @@ class USDAParser {
             _extractPrimData(primData, path, primFields, specsByPath);
             
             specsByPath[path] = {
-              'specType': SpecType.prim.index,
+              'specType': SpecType.prim.value,
               'fields': primFields,
             };
 
@@ -422,7 +415,7 @@ class USDAParser {
       if (spec == null) continue;
 
       final dynamic fields = spec['fields'];
-      if (spec['specType'] != SpecType.prim.index || 
+      if (spec['specType'] != SpecType.prim.value || 
           fields == null || 
           fields['typeName'] != 'Mesh') {
         continue;

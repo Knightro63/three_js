@@ -128,6 +128,7 @@ class USDLoader extends Loader {
         final dynamic fileBytes = zip[filename];
         final String ext = getLowercaseExtension(filename);
 
+        final Uint8List rawBytes = toUint8List(fileBytes);
         if (ext == 'png' || ext == 'jpg' || ext == 'jpeg' || ext == 'avif') {
           // Keep raw image bytes and create object URLs lazily in USDComposer.
           data[filename] = fileBytes;
@@ -137,9 +138,9 @@ class USDLoader extends Loader {
         if (ext != 'usd' && ext != 'usda' && ext != 'usdc') continue;
 
         if (isCrateFile(fileBytes)) {
-          data[filename] = usdc.parseData(toUint8List(fileBytes));
+          data[filename] = usdc.parseData(rawBytes);
         } else {
-          data[filename] = usda.parseData(utf8.decode(toUint8List(fileBytes)));
+          data[filename] = usda.parseData(utf8.decode(rawBytes));
         }
       }
       return data;

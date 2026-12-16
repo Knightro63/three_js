@@ -78,7 +78,7 @@ class _State extends State<WebglLoaderUsdz> {
     }
     threeJs.scene.add( three.AmbientLight( 0xffffff ) );
     
-    final three.Group usdz = (await three.USDZLoader().fromAsset('assets/models/usdz/saeukkang.usdz'))!;
+    final three.Group usdz = (await three.USDLoader().fromAsset('assets/models/usdz/saeukkang.usdz'))!;
     usdz.position.y = 0.25;
     usdz.position.z = - 0.25;
     threeJs.scene.add( usdz );

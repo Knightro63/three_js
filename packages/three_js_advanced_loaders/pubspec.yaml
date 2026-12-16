@@ -25,7 +25,7 @@ dependencies:
   three_js_geometry: ^0.3.1
   three_js_animations: ^0.3.1
   three_js_controls: ^0.3.1
-  archive: ^4.0.7
+  archive: ^4.7.1
     
 dev_dependencies:
   flutter_test:

@@ -378,7 +378,57 @@ class MD2Loader extends Loader {
 		geometry.morphAttributes['position'] = morphPositions;
 		geometry.morphAttributes['normal'] = morphNormals;
 		geometry.morphTargetsRelative = false;
+		final List<AnimationClip> clips = _buildMorphClips(frames, 10.0);
+		return MD2LoaderData(geometry, clips);
+		//return MD2LoaderData(geometry, AnimationClip.createClipsFromMorphTargetSequences( frames, 10, false ));
+	}
 
-		return MD2LoaderData(geometry, AnimationClip.createClipsFromMorphTargetSequences( frames, 10, false ));
+	List<AnimationClip> _buildMorphClips(List<MorphTarget> frames, double fps) {
+		final Map<String, List<int>> sequences = {};
+		final RegExp nameRegex = RegExp(r'^([a-zA-Z_-]+)(\d+)$');
+
+		for (int i = 0; i < frames.length; i++) {
+			final String rawName = frames[i].name.trim();
+			final match = nameRegex.firstMatch(rawName);
+			final String seqName = match != null ? match.group(1)! : (rawName.isNotEmpty ? rawName : 'default');
+			sequences.putIfAbsent(seqName, () => []).add(i);
+		}
+
+		final List<AnimationClip> clips = [];
+
+		sequences.forEach((seqName, frameIndices) {
+			if (frameIndices.isEmpty) return;
+
+			final List<KeyframeTrack> tracks = [];
+			final int count = frameIndices.length;
+
+			for (int k = 0; k < count; k++) {
+				final int targetIdx = frameIndices[k];
+				final List<double> times = [];
+				final List<double> values = [];
+
+				if (count == 1) {
+					times.addAll([0.0, 1.0 / fps]);
+					values.addAll([1.0, 1.0]);
+				} else {
+					for (int step = 0; step <= count; step++) {
+						times.add(step / fps);
+						// Active at step == k (and step == count if k == 0 for seamless looping)
+						final bool isActive = (step == k) || (step == count && k == 0);
+						values.add(isActive ? 1.0 : 0.0);
+					}
+				}
+
+				tracks.add(NumberKeyframeTrack(
+					'.morphTargetInfluences[$targetIdx]',
+					Float32List.fromList(times),
+					Float32List.fromList(values),
+				));
+			}
+
+			clips.add(AnimationClip(seqName, count / fps, tracks));
+		});
+
+		return clips;
 	}
 }

@@ -252,7 +252,7 @@ class ColladaParser{
   
   List<ColladaKeyFrame> prepareAnimationData( data, defaultMatrix ) {
     int ascending(ColladaKeyFrame a, ColladaKeyFrame b ) {
-      return (a.time - b.time).toInt();
+      return a.time.compareTo(b.time);
     }
 
     final List<ColladaKeyFrame> keyframes = [];
@@ -270,60 +270,112 @@ class ColladaParser{
     return keyframes;
   }
 
-  Future<Map<String, dynamic>> buildAnimationChannel(Map<String,dynamic> channel, inputSource, outputSource ) async{
-    final node = library['nodes']![ channel['id'] ];
-    final object3D = await getNode( node['id'] );
+  Future<Map<String, dynamic>> buildAnimationChannel(
+      Map<String, dynamic> channel, inputSource, outputSource) async {
+    final node = library['nodes']![channel['id']];
+    final object3D = await getNode(node['id']);
 
-    final transform = node['transforms'][ channel['sid'] ];
+    final transform = node['transforms'][channel['sid']];
     final defaultMatrix = node['matrix'].clone().transpose();
 
-    var time, stride;
-
     final Map data = {};
+    final List inputArray = inputSource['array'];
+    final List outputArray = outputSource['array'];
+    final int outStride = outputSource['stride'];
 
-    // the collada spec allows the animation of data in various ways.
-    // depending on the transform type (matrix, translate, rotate, scale), we execute different logic
-
-    switch ( transform ) {
+    switch (transform) {
       case 'matrix':
-        for (int i = 0, il = inputSource['array'].length; i < il; i ++ ) {
-          time = inputSource['array'][ i ];
-          stride = i * outputSource['stride'];
+        for (int i = 0, il = inputArray.length; i < il; i++) {
+          final double time = (inputArray[i] as num).toDouble();
+          final int stride = i * outStride;
 
-          if ( data[ time ] == null ) data[ time ] = {};
+          data[time] ??= {};
 
-          if ( channel['arraySyntax'] == true ) {
-            final value = outputSource['array'][ stride ];
-            final index = channel['indices'][ 0 ] + 4 * channel['indices'][ 1 ];
-
-            data[ time ][ index ] = value;
+          if (channel['arraySyntax'] == true) {
+            final value = outputArray[stride];
+            final index = channel['indices'][0] + 4 * channel['indices'][1];
+            data[time][index] = value;
           } else {
-            for ( int j = 0, jl = outputSource['stride']; j < jl; j ++ ) {
-              data[ time ][ j ] = outputSource['array'][ stride + j ];
+            for (int j = 0; j < outStride; j++) {
+              data[time][j] = outputArray[stride + j];
             }
           }
         }
-        break;
+        final keyframes = prepareAnimationData(data, defaultMatrix);
+        return {
+          'name': object3D.uuid,
+          'type': 'matrix',
+          'keyframes': keyframes,
+        };
+
+      case 'rotate':
+        // Collada <rotate> is [axisX, axisY, axisZ, angleDegrees]; animation usually targets .ANGLE (stride 1)
+        final List<num> times = [];
+        final List<num> values = [];
+        final Vector3 axis = node['rotateAxes']?[channel['sid']] ?? Vector3(0, 1, 0);
+        final Quaternion q = Quaternion();
+
+        for (int i = 0; i < inputArray.length; i++) {
+          final double time = (inputArray[i] as num).toDouble();
+          final int stride = i * outStride;
+          final double angleDeg = outStride == 4
+              ? (outputArray[stride + 3] as num).toDouble()
+              : (outputArray[stride] as num).toDouble();
+          if (outStride == 4) {
+            axis.setValues(
+              (outputArray[stride] as num).toDouble(),
+              (outputArray[stride + 1] as num).toDouble(),
+              (outputArray[stride + 2] as num).toDouble(),
+            );
+          }
+          q.setFromAxisAngle(axis, MathUtils.degToRad(angleDeg));
+          times.add(time);
+          values.addAll([q.x, q.y, q.z, q.w]);
+        }
+        return {
+          'name': object3D.uuid,
+          'type': 'quaternion',
+          'times': times,
+          'values': values,
+        };
 
       case 'translate':
-        console.warning( 'ColladaLoader: Animation transform type "$transform" not yet implemented. ');
-        break;
-      case 'rotate':
-        console.warning( 'ColladaLoader: Animation transform type "$transform" not yet implemented.' );
-        break;
       case 'scale':
-        console.warning( 'ColladaLoader: Animation transform type "$transform" not yet implemented.' );
-        break;
+        final List<num> times = [];
+        final List<num> values = [];
+        final Vector3 baseVec = transform == 'translate' ? object3D.position : object3D.scale;
+
+        for (int i = 0; i < inputArray.length; i++) {
+          final double time = (inputArray[i] as num).toDouble();
+          final int stride = i * outStride;
+          times.add(time);
+
+          if (outStride >= 3) {
+            values.addAll([
+              (outputArray[stride] as num).toDouble(),
+              (outputArray[stride + 1] as num).toDouble(),
+              (outputArray[stride + 2] as num).toDouble(),
+            ]);
+          } else {
+            // Single component (.X, .Y, .Z)
+            final String member = channel['member'] ?? 'X';
+            final double v = (outputArray[stride] as num).toDouble();
+            values.addAll([
+              member == 'X' ? v : baseVec.x,
+              member == 'Y' ? v : baseVec.y,
+              member == 'Z' ? v : baseVec.z,
+            ]);
+          }
+        }
+        return {
+          'name': object3D.uuid,
+          'type': transform == 'translate' ? 'position' : 'scale',
+          'times': times,
+          'values': values,
+        };
     }
 
-    final keyframes = prepareAnimationData( data, defaultMatrix );
-
-    final animation = {
-      'name': object3D.uuid,
-      'keyframes': keyframes
-    };
-
-    return animation;
+    return {'name': object3D.uuid, 'type': 'matrix', 'keyframes': <ColladaKeyFrame>[]};
   }
 
   Future<List<KeyframeTrack>> buildAnimation(Map<String,dynamic> data ) async{
@@ -2072,7 +2124,11 @@ class ColladaParser{
       }
     }
 
-    object.name = ( type == 'JOINT' ) ? data['sid'] : data['name'];
+    //object.name = ( type == 'JOINT' ) ? data['sid'] : data['name'];
+    object.name = (type == 'JOINT')
+    ? (data['sid'] ?? data['name'] ?? data['id'] ?? '')
+    : (data['name'] ?? data['id'] ?? '');
+    
     object.matrix.setFrom( matrix );
     object.matrix.decompose( object.position, object.quaternion, object.scale );
 
@@ -2265,7 +2321,8 @@ class ColladaParser{
       sid = indiceStrings.removeAt(0);
 
       for (int i = 0; i < indices.length; i ++ ) {
-        indices[ i ] = int.parse( indiceStrings[ i ].replaceAll(')', '' ));
+        indices.add(int.parse(indiceStrings[i].replaceAll(')', '')));
+        //indices[ i ] = int.parse( indiceStrings[ i ].replaceAll(')', '' ));
       }
 
       data['indices'] = indices;
@@ -2530,10 +2587,12 @@ class ColladaParser{
   }
 
   Map<String, dynamic> buildSkin(Map<String, dynamic> data ) {
-    int descending( a, b ) {
-      return (b['weight'] - a['weight']).toInt();
+    // int descending( a, b ) {
+    //   return (b['weight'] - a['weight']).toInt();
+    // }
+    int descending(a, b) {
+      return (b['weight'] as num).compareTo(a['weight'] as num);
     }
-
     const BONE_LIMIT = 4;
 
     final Map<String,dynamic> build = {
@@ -2568,13 +2627,15 @@ class ColladaParser{
       final vertexSkinData = [];
 
       for (int j = 0; j < jointCount; j ++ ) {
-        final int skinIndex = v[ stride + jointOffset ];
+        final int rawIndex = v[stride + jointOffset];
+        final int skinIndex = rawIndex < 0 ? 0 : rawIndex;
         final weightId = v[ stride + weightOffset ];
         final skinWeight = weights[ weightId ];
 
         vertexSkinData.add({'index': skinIndex, 'weight': skinWeight});
+        final int vStride = vertexWeights['inputs'].length;
 
-        stride += 2;
+        stride += vStride;
       }
 
       // we sort the joints in descending order based on the weights.
@@ -2582,24 +2643,10 @@ class ColladaParser{
 
       vertexSkinData.sort( descending );
 
-      conv(List list, int index) {
-        if(index < 0){
-          return list[list.length-index];
-        }
-        if(index >= list.length){
-          if((index-list.length) >= list.length){
-            final o = (index/list.length).floor();
-            return list[index-o];
-          }
-          return list[index-list.length];
-        }
-        return list[index];
-      }
       // now we provide for each vertex a set of four index and weight values.
       // the order of the skin data matches the order of vertices
       for (int j = 0; j < BONE_LIMIT; j ++ ) {
-        //final d = vertexSkinData.length > j ? vertexSkinData[ j ]:null;
-        final d = conv(vertexSkinData,j);
+        final d = vertexSkinData.length > j ? vertexSkinData[j] : null;
         if ( d != null ) {
           build['indices']['array'].add( d['index']);
           build['weights']['array'].add( d['weight']);
@@ -2767,7 +2814,12 @@ class ColladaParser{
       final time = keyframe.time;
       final value = keyframe.value;
 
-      matrix.copyFromArray(  List<double>.from(value.values.toList())).transpose();
+      //matrix.copyFromArray(  List<double>.from(value.values.toList())).transpose();
+      final List<double> matArray = List<double>.generate(
+        16,
+        (idx) => (value[idx] as num?)?.toDouble() ?? (idx % 5 == 0 ? 1.0 : 0.0),
+      );
+      matrix.copyFromArray(matArray).transpose();
       matrix.decompose( position, quaternion, scale );
 
       times.add( time );

@@ -55,8 +55,6 @@ dependency_overrides:
     path: ../packages/three_js
   three_js_advanced_loaders: 
     path: ../packages/three_js_advanced_loaders
-  three_js_controls: 
-    path: ../packages/three_js_controls
 
 flutter:
   config:

@@ -233,6 +233,8 @@ class _State extends State<WebglLoaderMd2> {
     threeJs.addAnimationEvent((dt){
       controls.update();
 			character.update( dt );
+
+      print(character.meshBody?.morphTargetInfluences);
     });
   }
 }
