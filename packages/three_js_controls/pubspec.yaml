@@ -10,17 +10,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  three_js_core: ^0.3.0
+  three_js_core: ^0.3.1
   three_js_core_loaders: ^0.3.0
-  three_js_math: ^0.3.0
-  three_js_geometry: ^0.3.0
+  three_js_math: ^0.3.1
+  three_js_geometry: ^0.3.1
   three_js_curves: ^0.3.0
   three_js_sensors: ^0.2.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0
 
 flutter:
   uses-material-design: true

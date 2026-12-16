@@ -1,3 +1,7 @@
+## 0.1.2
+
+* Upadted exporters.
+
 ## 0.1.1
 
 * Added FBX and GLTF/GLB exporters.

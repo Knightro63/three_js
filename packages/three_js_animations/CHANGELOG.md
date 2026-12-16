@@ -1,6 +1,8 @@
 ## 0.3.1
 
 * Added Animation creator clip.
+* Added CCIDK Solver
+* Added Instanced Animation
 
 ## 0.3.0
 

@@ -1,6 +1,6 @@
 name: three_js_audio_latency
 description: "Flutter audio package converted from threejs and three_dart package."
-version: 0.1.0
+version: 0.1.1
 homepage: https://github.com/Knightro63/three_js/tree/main/packages/three_js_audio_latency
 
 environment:
@@ -11,11 +11,11 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_soloud: ^5.5.2
-  three_js_core: ^0.3.0
-  three_js_math: ^0.3.0
+  three_js_core: ^0.3.1
+  three_js_math: ^0.3.1
   three_js_core_loaders: ^0.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
+  flutter_lints: ^6.0.0

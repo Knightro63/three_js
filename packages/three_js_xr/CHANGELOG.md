@@ -1,3 +1,7 @@
+## 0.1.1
+
+* Upades three_js packages.
+
 ## 0.1.0
 
 * Removed NativeArray for Zero-Allocation Updates.

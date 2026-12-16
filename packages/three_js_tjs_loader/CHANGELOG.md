@@ -1,3 +1,7 @@
+## 0.3.1
+
+* Add Uint8List.fromList case in buffer_geometry_loader
+
 ## 0.3.0
 
 * Removed NativeArray for Zero-Allocation Updates.
