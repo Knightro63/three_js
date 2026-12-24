@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;import 'package:example/src/statistics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js/three_js.dart' as three;
 import 'package:three_js_tjs_loader/buffer_geometry_loader.dart';
 

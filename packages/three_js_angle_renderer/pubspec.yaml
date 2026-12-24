@@ -15,6 +15,7 @@ dependencies:
   three_js_core: ^0.3.1
   three_js_math: ^0.3.1
   flutter_angle: ^0.4.3
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

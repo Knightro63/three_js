@@ -1,9 +1,9 @@
-import 'package:flutter/foundation.dart';
 import 'package:three_js_core/cameras/index.dart';
-
 import '../core/index.dart';
 import 'package:three_js_math/three_js_math.dart';
 import '../renderers/index.dart';
+
+const bool isWeb = bool.fromEnvironment('dart.library.js_interop');
 
 /// Creates 6 cameras that render to a [page:WebGLCubeRenderTarget].
 /// 
@@ -120,7 +120,7 @@ class CubeCamera extends Camera {
     renderer.setRenderTarget(renderTarget, 5);
     renderer.render(scene, cameraNZ);
 
-    if(!kIsWeb){
+    if(!isWeb){
       renderer.setRenderTarget(renderTarget, 5, 1);
       renderer.render(scene, cameraNZ);
     }

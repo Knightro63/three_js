@@ -1,7 +1,6 @@
 import 'package:three_js_core/three_js_core.dart';
 import 'package:three_js_math/three_js_math.dart';
-import 'dart:ui' as ui;
-import 'package:flutter/foundation.dart';
+import 'dart:typed_data';
 
 final Matrix4 _instanceLocalMatrix = Matrix4.identity();
 final Matrix4 _instanceWorldMatrix = Matrix4.identity();
@@ -17,7 +16,7 @@ class InstancedSkinnedMesh extends SkinnedMesh{
 
   int get byteSize{
     // This property evaluates to true ONLY when the modern Impeller pipeline is handling execution
-    return kIsWeb?3:ui.ImageFilter.isShaderFilterSupported?4:3;
+    return 3;//kIsWeb?3:ui.ImageFilter.isShaderFilterSupported?4:3;
   }
 
   InstancedSkinnedMesh(

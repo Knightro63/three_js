@@ -5,7 +5,7 @@ import 'package:example/src/camera/input_image.dart';
 import 'package:flutter/foundation.dart';
 
 import '../src/camera/camera_insert.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:example/src/statistics.dart';
 import 'package:three_js/three_js.dart' as three;
 

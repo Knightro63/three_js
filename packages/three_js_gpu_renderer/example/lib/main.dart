@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js_core/three_js_core.dart' as three;
 import 'package:three_js_helpers/three_js_helpers.dart';
 import 'package:three_js_math/three_js_math.dart' as tmath;

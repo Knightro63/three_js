@@ -8,7 +8,14 @@ A 3D rendering engine for dart (based on [three.js](https://github.com/mrdoob/th
 
 ## Features
 
-![Gif of dash playing a game.](https://raw.githubusercontent.com/Knightro63/three_js/master/assets/flutter_game.gif)
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/Knightro63/three_js/master/assets/dungeon.gif" width="100%" alt="Gif of knight playing a game."></td>
+  </tr>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/Knightro63/three_js/master/assets/flutter_game.gif" width="100%" alt="Gif of dash playing a game."></td>
+  </tr>
+</table>
 
 This is a dart conversion of three.js and three_dart, originally created by [@mrdoob](https://github.com/mrdoob) and has a coverted dart fork by [@wasabia](https://github.com/wasabia).
 
@@ -57,7 +64,6 @@ This is a dart conversion of three.js and three_dart, originally created by [@mr
  - WebGL2 supported. please add `<script src="https://cdn.jsdelivr.net/gh/Knightro63/flutter_angle/assets/gles_bindings.js"></script>` to your index.html to load the js_interop file.
 
 **Linux**
- - Currenlty only works for flutter < 3.27
  - Ubuntu supported (Tested on Linux Mint)
  - OpenGL supported
 
@@ -140,6 +146,8 @@ Find the example for this API [here](https://github.com/Knightro63/three_js/tree
  - [Terrain](https://pub.dev/packages/three_js_terrain) a map generator for three_js.
  - [XR](https://pub.dev/packages/three_js_xr) a VR/AR/MR sdk for three_js. (web working, android/ios experimental)
  - [Yuka](https://pub.dev/packages/yuka) a game ai sdk for three_js.
+ - [Dungeon Generator](https://pub.dev/packages/dungeon_generator) a dungeon generator sdk for three_js.
+ - [Navcat](https://pub.dev/packages/navcat) a construction and querying library for 3D floor-based navigation sdk for three_js.
 
 ## Contributing
 

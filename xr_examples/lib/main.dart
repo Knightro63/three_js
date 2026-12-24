@@ -12,7 +12,7 @@ import 'package:examples/xr/webxr_xr_sculpt.dart';
 
 import 'vr/webxr_vr_rollercoaster.dart';
 import 'vr/webxr_vr_panorama.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:css/css.dart';
 import 'src/plugins/plugin.dart';
 import './src/files_json.dart';

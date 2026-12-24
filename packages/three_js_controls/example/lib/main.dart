@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js_controls/three_js_controls.dart';
 import 'package:three_js_core/three_js_core.dart' as three;
 import 'package:three_js_geometry/three_js_geometry.dart';

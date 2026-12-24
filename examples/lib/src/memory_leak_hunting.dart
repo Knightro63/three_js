@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'package:example/loaders/webgl_loader_gltf.dart';
 import 'package:example/src/statistics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MemoryLeakHunting extends StatefulWidget {
   const MemoryLeakHunting({super.key});

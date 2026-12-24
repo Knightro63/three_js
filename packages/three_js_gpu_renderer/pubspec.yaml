@@ -16,6 +16,7 @@ dependencies:
   three_js_tjs_loader: ^0.3.0
   gpux: ^0.1.0
   flutter_gpux: ^0.1.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

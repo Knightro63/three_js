@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:examples/src/files_json.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js/three_js.dart' as three;
 import 'package:three_js_xr/three_js_xr.dart';
 import '../src/atlas/index.dart';

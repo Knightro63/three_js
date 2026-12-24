@@ -17,7 +17,7 @@ dependencies:
   css:
     git:
       url: https://github.com/Knightro63/css.git
-  three_js: ^0.3.0
+  three_js: ^0.3.1
   three_js_helpers: ^0.3.1
   three_js_transform_controls: ^0.3.0
   three_js_svg: ^0.3.0
@@ -33,6 +33,7 @@ dependencies:
   three_js_audio: ^0.3.0
   three_js_audio_latency: ^0.1.1
   three_js_advanced_exporters: ^0.1.1
+  material_ui: ^1.14.0
 
   permission_handler: ^11.3.1
   camera: ^0.10.6
@@ -51,10 +52,10 @@ dependency_overrides:
       url: https://github.com/alex-melnyk/flutter-permission-handler.git 
       path: permission_handler_apple
   file_picker: ^10.1.9
-  three_js: 
-    path: ../packages/three_js
-  three_js_advanced_loaders: 
-    path: ../packages/three_js_advanced_loaders
+  three_js_core_loaders: 
+    path: ../packages/three_js_core_loaders
+  three_js_core: 
+    path: ../packages/three_js_core
 
 flutter:
   config:

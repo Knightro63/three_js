@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:three_js_gpu/renderer/RendererConfig.dart';
 import 'renderer/webgpu/WebGPURenderer.dart';

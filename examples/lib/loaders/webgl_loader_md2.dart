@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:example/src/gui.dart';
 import 'package:example/src/statistics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js/three_js.dart' as three;
 
 class WebglLoaderMd2 extends StatefulWidget {

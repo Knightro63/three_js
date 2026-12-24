@@ -125,7 +125,7 @@ import 'package:example/volume/webgl_volume_cloud.dart';
 import 'package:example/volume/webgl_volume_instancing.dart';
 import 'package:example/volume/webgl_volume_perlin.dart';
 import 'package:example/water/webgl_water_flowmap.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:example/animations/misc_animation_keys.dart';
 import 'package:example/animations/webgl_animation_keyframes.dart';
 import 'package:example/animations/webgl_animation_multiple.dart';

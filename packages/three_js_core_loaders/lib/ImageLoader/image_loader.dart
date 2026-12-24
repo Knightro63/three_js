@@ -69,14 +69,14 @@ class ImageLoader extends Loader {
     }
 
     ImageElement? resp;
-    if(!kIsWeb || kIsWasm){
+    //if(!kIsWeb || kIsWasm){
       final ByteData fileData = await rootBundle.load(asset);
       final bytes = fileData.buffer.asUint8List();
       resp = await processImage(bytes,asset,flipY);
-    }
-    else{
-      resp = await processImage(null,asset,flipY);
-    }
+    // }
+    // else{
+    //   resp = await processImage(null,asset,flipY);
+    // }
     
     Cache.add(cacheName,resp);
     return resp;

@@ -1,10 +1,7 @@
 import 'dart:typed_data';
 import 'dart:convert';
 import 'package:three_js_core/three_js_core.dart';
-
-import '../core/index.dart';
 import 'package:three_js_math/three_js_math.dart';
-import './source.dart';
 
 int textureId = 0;
 

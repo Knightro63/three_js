@@ -17,7 +17,9 @@ dependencies:
   three_js_core_loaders: ^0.3.0
   three_js_sensors: ^0.2.1
   three_js_angle_renderer: ^0.0.2
+  flutter_angle: ^0.0.2
   web: ^1.1.2
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

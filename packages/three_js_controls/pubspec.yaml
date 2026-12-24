@@ -16,6 +16,7 @@ dependencies:
   three_js_geometry: ^0.3.1
   three_js_curves: ^0.3.0
   three_js_sensors: ^0.2.1
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:

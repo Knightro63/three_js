@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:three_js_controls/three_js_controls.dart';

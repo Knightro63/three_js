@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:three_js_bvh_csg/three_js_bvh_csg.dart';
 import 'package:example/src/gui.dart';
 import 'package:example/src/statistics.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js/three_js.dart' as three;
 import 'package:three_js_geometry/three_js_geometry.dart';
 

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js_impeller/three_js_impeller.dart' as three;
 import 'dart:math' as math;
 

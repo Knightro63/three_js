@@ -1,5 +1,3 @@
-
-
 abstract class Capabilities {
   bool isWebGL2 = true;
 

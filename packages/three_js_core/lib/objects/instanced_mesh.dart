@@ -1,6 +1,4 @@
 import 'dart:typed_data';
-import 'dart:ui' as ui;
-import 'package:flutter/foundation.dart';
 import 'package:three_js_core/three_js_core.dart';
 import 'package:three_js_math/three_js_math.dart';
 
@@ -23,7 +21,7 @@ class InstancedMesh extends Mesh {
 
   int get byteSize{
     // This property evaluates to true ONLY when the modern Impeller pipeline is handling execution
-    return kIsWeb?3:ui.ImageFilter.isShaderFilterSupported?4:3;
+    return 3;//kIsWeb?3:ui.ImageFilter.isShaderFilterSupported?4:3;
   }
 
   /// [geometry] - an instance of [BufferGeometry].

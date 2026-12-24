@@ -17,6 +17,7 @@ dependencies:
   three_js_bvh_csg: ^0.3.0
   three_js_exporters: ^0.3.0
   three_js_transform_controls: ^0.3.0
+  material_ui: ^1.14.0
   css:
     git:
       url: https://github.com/Knightro63/css.git

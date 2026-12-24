@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:three_js_core/three_js_core.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:three_js_core_loaders/loaders/texture_loader.dart';
 import 'package:three_js_math/three_js_math.dart';
 
